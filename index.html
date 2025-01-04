@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sales Management Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#contacts">Contact Management</a></li>
+                <li><a href="#activities">Sales Activities</a></li>
+                <li><a href="#opportunities">Opportunities</a></li>
+                <li><a href="#performance">Performance Tracking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="dashboard" class="section-padding">
+        <h2>Dashboard</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Monthly Sales</h3>
+                <p>65,0000</p>
+            </div> 
+            <div class="card">
+                <h3>Opportunities</h3>
+                <p>5 Open Deals</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacts" class="section-padding">
+        <h2>Contact Management</h2>
+        <form class="contact-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone">
+            <button type="submit">Add Contact</button>
+        </form>
+        <div class="contact-list">
+            <h3>Contact List</h3>
+            <ul>
+                <li>Ishant Sharma - ishantsharma@gmail.com</li>
+                <li>prashant Jakhmola - prashantJakhmola@gmail.com</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="activities" class="section-padding">
+        <h2>Sales Activities</h2>
+        <ul class="activities-list">
+            <li>Meeting with Hosho Digital - 10:00 AM</li>
+            <li>Meeting with Priyanshu Shivam - 2:00 PM</li>
+        </ul>
+    </section>
+
+    <section id="opportunities" class="section-padding">
+        <h2>Opportunities</h2>
+        <ul class="opportunities-list">
+            <li>Deal with Hosho Digital - 8 LPA - Coming Soon </li>
+            <li>Deal Priyanshu Shivam - Sales Management Officer - In Progress</li>
+        </ul>
+    </section>
+
+    <section id="performance" class="section-padding">
+        <h2>Performance Tracking</h2>
+        <div class="chart">
+            <!-- Placeholder for chart -->
+            <p>Charts will be displayed here</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Sales Management System</p>
+    </footer>
+</body>
+</html>
