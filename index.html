@@ -7,79 +7,225 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Sales Management Dashboard</h1>
-        <nav>
-            <ul>
-                <li><a href="#dashboard">Dashboard</a></li>
-                <li><a href="#contacts">Contact Management</a></li>
-                <li><a href="#activities">Sales Activities</a></li>
-                <li><a href="#opportunities">Opportunities</a></li>
-                <li><a href="#performance">Performance Tracking</a></li>
-            </ul>
-        </nav>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <h1>Sales Management</h1>
+            <nav aria-label="Sections">
+                <a href="#dashboard">Dashboard</a>
+                <a href="#deals">Deals</a>
+                <a href="#contacts">Contacts</a>
+                <a href="#activities">Activities</a>
+                <a href="#performance">Performance</a>
+            </nav>
+        </div>
     </header>
 
-    <section id="dashboard" class="section-padding">
-        <h2>Dashboard</h2>
-        <div class="card-grid">
-            <div class="card">
-                <h3>Monthly Sales</h3>
-                <p>65,0000</p>
-            </div> 
-            <div class="card">
-                <h3>Opportunities</h3>
-                <p>5 Open Deals</p>
+    <main>
+        <section id="dashboard" class="section">
+            <div class="section-head">
+                <h2>Dashboard</h2>
+                <p class="muted" id="dashboard-period">Current month</p>
             </div>
-        </div>
-    </section>
 
-    <section id="contacts" class="section-padding">
-        <h2>Contact Management</h2>
-        <form class="contact-form">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-            <label for="phone">Phone:</label>
-            <input type="tel" id="phone" name="phone">
-            <button type="submit">Add Contact</button>
-        </form>
-        <div class="contact-list">
-            <h3>Contact List</h3>
-            <ul>
-                <li>Ishant Sharma - ishantsharma@gmail.com</li>
-                <li>prashant Jakhmola - prashantJakhmola@gmail.com</li>
-            </ul>
-        </div>
-    </section>
+            <div class="kpi-grid">
+                <article class="kpi">
+                    <p class="kpi-label">Open pipeline</p>
+                    <p class="kpi-value" id="kpi-pipeline">—</p>
+                    <p class="kpi-note" id="kpi-pipeline-note">&nbsp;</p>
+                </article>
+                <article class="kpi">
+                    <p class="kpi-label">Weighted forecast</p>
+                    <p class="kpi-value" id="kpi-weighted">—</p>
+                    <p class="kpi-note">Pipeline × stage probability</p>
+                </article>
+                <article class="kpi">
+                    <p class="kpi-label">Won this month</p>
+                    <p class="kpi-value" id="kpi-won">—</p>
+                    <p class="kpi-note" id="kpi-won-note">&nbsp;</p>
+                </article>
+                <article class="kpi">
+                    <p class="kpi-label">Win rate</p>
+                    <p class="kpi-value" id="kpi-winrate">—</p>
+                    <p class="kpi-note" id="kpi-winrate-note">&nbsp;</p>
+                </article>
+            </div>
 
-    <section id="activities" class="section-padding">
-        <h2>Sales Activities</h2>
-        <ul class="activities-list">
-            <li>Meeting with Hosho Digital - 10:00 AM</li>
-            <li>Meeting with Priyanshu Shivam - 2:00 PM</li>
-        </ul>
-    </section>
+            <div class="split">
+                <article class="panel">
+                    <h3>Revenue closed, last 6 months</h3>
+                    <div id="chart-revenue" class="chart" role="img" aria-label="Monthly revenue chart"></div>
+                </article>
+                <article class="panel">
+                    <h3>Pipeline by stage</h3>
+                    <div id="chart-funnel" class="funnel" role="img" aria-label="Pipeline by stage"></div>
+                </article>
+            </div>
+        </section>
 
-    <section id="opportunities" class="section-padding">
-        <h2>Opportunities</h2>
-        <ul class="opportunities-list">
-            <li>Deal with Hosho Digital - 8 LPA - Coming Soon </li>
-            <li>Deal Priyanshu Shivam - Sales Management Officer - In Progress</li>
-        </ul>
-    </section>
+        <section id="deals" class="section">
+            <div class="section-head">
+                <h2>Deals</h2>
+                <p class="muted">Every opportunity, with the value that feeds the forecast.</p>
+            </div>
 
-    <section id="performance" class="section-padding">
-        <h2>Performance Tracking</h2>
-        <div class="chart">
-            <!-- Placeholder for chart -->
-            <p>Charts will be displayed here</p>
-        </div>
-    </section>
+            <form class="form-grid" id="deal-form" novalidate>
+                <div class="field">
+                    <label for="deal-title">Deal</label>
+                    <input id="deal-title" name="title" type="text" placeholder="Hosho Digital — annual licence" required>
+                </div>
+                <div class="field">
+                    <label for="deal-contact">Contact</label>
+                    <select id="deal-contact" name="contactId">
+                        <option value="">— none —</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="deal-value">Value (₹)</label>
+                    <input id="deal-value" name="value" type="number" min="0" step="1000" placeholder="800000" required>
+                </div>
+                <div class="field">
+                    <label for="deal-stage">Stage</label>
+                    <select id="deal-stage" name="stage">
+                        <option value="Prospecting">Prospecting</option>
+                        <option value="Qualified">Qualified</option>
+                        <option value="Proposal">Proposal</option>
+                        <option value="Negotiation">Negotiation</option>
+                        <option value="Won">Won</option>
+                        <option value="Lost">Lost</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="deal-close">Expected close</label>
+                    <input id="deal-close" name="closeDate" type="date">
+                </div>
+                <div class="field field-actions">
+                    <button type="submit" class="btn btn-primary" id="deal-submit">Add deal</button>
+                    <button type="button" class="btn btn-ghost is-hidden" id="deal-cancel">Cancel</button>
+                </div>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Deal</th>
+                            <th>Contact</th>
+                            <th class="num">Value</th>
+                            <th>Stage</th>
+                            <th>Expected close</th>
+                            <th class="num">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="deals-body"></tbody>
+                </table>
+                <p class="empty is-hidden" id="deals-empty">No deals yet. Add the first one above.</p>
+            </div>
+        </section>
+
+        <section id="contacts" class="section">
+            <div class="section-head">
+                <h2>Contacts</h2>
+                <p class="muted">People you are selling to.</p>
+            </div>
+
+            <form class="form-grid" id="contact-form" novalidate>
+                <div class="field">
+                    <label for="contact-name">Name</label>
+                    <input id="contact-name" name="name" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" required>
+                </div>
+                <div class="field">
+                    <label for="contact-phone">Phone</label>
+                    <input id="contact-phone" name="phone" type="tel">
+                </div>
+                <div class="field">
+                    <label for="contact-company">Company</label>
+                    <input id="contact-company" name="company" type="text">
+                </div>
+                <div class="field field-actions">
+                    <button type="submit" class="btn btn-primary" id="contact-submit">Add contact</button>
+                    <button type="button" class="btn btn-ghost is-hidden" id="contact-cancel">Cancel</button>
+                </div>
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Company</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th class="num">Deals</th>
+                            <th class="num">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contacts-body"></tbody>
+                </table>
+                <p class="empty is-hidden" id="contacts-empty">No contacts yet.</p>
+            </div>
+        </section>
+
+        <section id="activities" class="section">
+            <div class="section-head">
+                <h2>Activities</h2>
+                <p class="muted">Calls, meetings and follow-ups, newest first.</p>
+            </div>
+
+            <form class="form-grid" id="activity-form" novalidate>
+                <div class="field">
+                    <label for="activity-title">Activity</label>
+                    <input id="activity-title" name="title" type="text" placeholder="Call about renewal" required>
+                </div>
+                <div class="field">
+                    <label for="activity-contact">Contact</label>
+                    <select id="activity-contact" name="contactId">
+                        <option value="">— none —</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="activity-due">Due</label>
+                    <input id="activity-due" name="dueDate" type="date">
+                </div>
+                <div class="field field-actions">
+                    <button type="submit" class="btn btn-primary">Add activity</button>
+                </div>
+            </form>
+
+            <ul class="activity-list" id="activities-list"></ul>
+            <p class="empty is-hidden" id="activities-empty">Nothing scheduled.</p>
+        </section>
+
+        <section id="performance" class="section">
+            <div class="section-head">
+                <h2>Performance</h2>
+                <p class="muted">Where the money actually landed.</p>
+            </div>
+
+            <div class="split">
+                <article class="panel">
+                    <h3>Won vs lost, by value</h3>
+                    <div id="chart-winloss" class="chart" role="img" aria-label="Won versus lost value"></div>
+                </article>
+                <article class="panel">
+                    <h3>Top deals</h3>
+                    <ol class="rank" id="top-deals"></ol>
+                    <p class="empty is-hidden" id="top-deals-empty">No deals yet.</p>
+                </article>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2025 Sales Management System</p>
+        <p>&copy; <span id="year">2025</span> Sales Management — data stored in this browser only.</p>
+        <button type="button" class="btn btn-ghost btn-small" id="reset-data">Reset demo data</button>
     </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
 </body>
 </html>
